@@ -1,0 +1,83 @@
+/* The animal chooser mirrors the actual in-game sprites, including coats. */
+#modal #dialog.selectForm {
+  width:min(890px,100%); max-width:100%;
+  padding:8px;
+  color:#fff6e9;
+}
+#dialog.selectForm .portraits {
+  grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.5vh,12px)
+}
+#dialog.selectForm .portrait {
+  position:relative;
+  background:linear-gradient(155deg,#13303c,#07111be8);
+  border:1px solid #bed9e248;border-radius:8px;
+  color:#fff6e9;line-height:1.16;
+  display:flex;flex-direction:column;align-items:stretch;
+  transition:border-color .18s,box-shadow .18s
+}
+@media (hover:hover) and (pointer:fine){#dialog.selectForm .portrait:hover {color:var(--tone);border-color:var(--tone)}}
+#dialog.selectForm .portrait[aria-pressed=true] {
+  border-color:var(--tone);color:var(--tone);
+  box-shadow:0 0 0 1px var(--tone),0 6px 20px #0004
+}
+#dialog.selectForm .portrait[aria-pressed=true]::after {
+  position:absolute;right:7px;top:7px;content:'';
+  width:9px;height:9px;transform:rotate(45deg);
+  box-shadow:0 0 0 2px #10191c,0 0 0 3px var(--tone);
+  background:var(--tone)
+}
+#dialog.selectForm .portrait .portraitArt {display:block;position:relative;aspect-ratio:312/192;width:100%;height:auto;overflow:hidden;pointer-events:none}
+#dialog.selectForm .species {
+  display:flex;flex-direction:column;justify-content:center;
+  gap:3px;flex:auto;padding:.4em .08em .48em
+}
+#dialog.selectForm .species b {font-weight:500}
+#dialog.selectForm .species em {color:#c2d3d6;font-size:clamp(12px,1.2vw,15px);font-style:normal}
+#dialog.selectForm .description {
+  max-width:39em;min-height:4.8em;margin:.95em auto .65em;
+  line-height:1.35;gap:.22em;color:#dbe6e7
+}
+#dialog.selectForm .description strong {font-size:1.1em}
+#dialog.selectForm .formActions {
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:5px 15px
+}
+#dialog.selectForm .formActions .btn {
+  margin:0;min-height:44px;font-size:clamp(15px,2.3vh,20px)
+}
+#dialog.selectForm .formActions .beginForm {color:var(--tone);border-color:var(--tone)}
+#dialog.selectForm .formActions .beginForm:hover {color:#fff}
+
+/* A single column leaves enough space for names in both languages. */
+@media(max-width:610px) and (orientation:portrait) {
+  #modal #dialog.selectForm {padding:3px;width:min(100%,420px)}
+  #dialog.selectForm #modalTitle {padding:0 24px;font-size:clamp(18px,5.2vw,23px);margin-bottom:10px}
+  #dialog.selectForm .portraits {grid-template-columns:1fr;gap:clamp(4px,.85dvh,10px)}
+  #dialog.selectForm .portrait {flex-direction:row;align-items:center;height:clamp(49px,10dvh,91px);font-size:clamp(15px,4.1vw,20px)}
+  #dialog.selectForm .portrait .portraitArt {width:38%;height:100%;object-fit:contain}
+  #dialog.selectForm .species {align-items:flex-start;text-align:left;padding:0 22px 0 4%;gap:3px}
+  #dialog.selectForm .species em {font-size:clamp(14px,3.65vw,17px);text-wrap:balance}
+  #dialog.selectForm .portrait[aria-pressed=true]::after {right:12px;top:calc(50% - 4px)}
+  #dialog.selectForm .description {font-size:clamp(14px,3.85vw,17px);margin:.6em auto;min-height:5.8em}
+  #dialog.selectForm .formActions {gap:3px 8px}
+  #dialog.selectForm .formActions .btn {padding:6px 9px;font-size:14px;letter-spacing:.045em}
+}
+
+/* Landscape devices can compare all five animals in one row. */
+@media(max-height:620px) and (orientation:landscape) {
+  #modal #dialog.selectForm {width:min(788px,100%);padding:3px 6px}
+  #dialog.selectForm #modalTitle {font-size:clamp(19px,5.2dvh,25px);margin-bottom:7px}
+  #dialog.selectForm .portraits {gap:7px}
+  #dialog.selectForm .portrait {font-size:clamp(13px,3.6dvh,16px)}
+  #dialog.selectForm .portrait .portraitArt {height:clamp(48px,23dvh,90px);object-fit:contain}
+  #dialog.selectForm .species {padding:3px 1px 4px;gap:1px}
+  #dialog.selectForm .species em {font-size:12px}
+  #dialog.selectForm .description {font-size:clamp(13px,3.5dvh,16px);max-width:45em;min-height:4em;gap:1px;margin:.45em auto;line-height:1.25}
+  #dialog.selectForm .formActions .btn {padding:4px 10px;font-size:14px;letter-spacing:.05em}
+}
+@media(max-height:340px) and (orientation:landscape) {
+  #dialog.selectForm .species em {display:none}
+  #dialog.selectForm .portrait[aria-pressed=true]::after {width:6px;height:6px}
+}
+
+.portraitArt canvas,.portraitArt img{position:absolute;inset:0;width:100%;height:100%}.portraitArt img{object-fit:contain}
