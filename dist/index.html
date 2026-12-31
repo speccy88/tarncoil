@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#040a0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rust &amp; Dusk">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Rust &amp; Dusk</title>
+<link rel="icon" href="./favicon.ico?v=rd1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png?v=rd1">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=rd1">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=rd1">
+<link rel="apple-touch-icon" sizes="120x120" href="./apple-touch-icon-120x120.png?v=rd1">
+<link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=rd1">
+<link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=rd1">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180x180.png?v=rd1">
+<link rel="manifest" href="./site.webmanifest?v=rd1">
+<link rel="preload" href="assets/dusk.webp" as="image">
+<link rel="prefetch" href="assets/fern-canal.webp" as="image">
+<link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/dm.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="ui.css?v=46cfabbbf00a">
+<link rel="stylesheet" href="map.css?v=c462dd64d137">
+<script id="play" type="module" src="play-813be35b7a23.js"></script>
+</head>
+<body data-starting>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="fernLamp" viewBox="0 0 32 32">
+ <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M13 8V6a3 3 0 0 1 6 0v2m-9 2 3-2h6l3 2 2 2H8Zm0 3 1 11h10l1-11M9 27h14"/>
+  <path d="M16 14c.2 2.2-2.5 3.6-2.5 5.7a2.5 2.5 0 0 0 5 0c0-1.8-1-3.4-2.5-5.7Z" fill="currentColor" stroke-width="1"/>
+  <path d="M5 15 2 13m3 7-3 1m25-6 3-2m-3 7 3 1"/>
+ </g>
+</symbol>
+<symbol id="dawn" viewBox="0 0 42 36">
+ <path fill="#ffbc64" d="M11 23a10 10 0 0120 0Z"/>
+ <path stroke="#ffe0a2" d="M21 7V3M9 11 6 8m27 3 3-3M3 18l3 1m30 0 3-1M3 23h36M10 28h22m-15 5h8"/>
+</symbol>
+<symbol id="noon" viewBox="0 0 42 36">
+ <circle cx="21" cy="18" r="10" fill="#ffce6e" stroke="#ffe6ab"/>
+ <path stroke="#ffe4ae" d="M21 1v3m0 28v3M4 18h3m28 0h3M9 6l2 2m20 20 2 2M9 30l2-2M31 8l2-2"/>
+</symbol>
+<symbol id="dusk" viewBox="0 0 42 36">
+ <circle cx="21" cy="17" r="12" fill="#ffa26c"/>
+ <path stroke="#ffdfb1" d="M3 18h12m12 0h12M3 24h36M8 30h24"/>
+ <path stroke="#3b252f" d="M12 24h18"/>
+</symbol>
+<symbol id="night" viewBox="0 0 42 36">
+ <path d="M22 3C4 3 3 31 21 33C30 34 36 28 37 22C24 28 14 14 22 3Z" stroke="#fff1d4" fill="#bea7fb"/>
+ <path fill="#ffe4a0" d="M30 2L32 8L38 10L32 12L30 18L28 12L22 10L28 8Z"/>
+</symbol>
+<symbol id="preview-star" viewBox="0 0 42 36">
+ <path d="M19 2Q21 16 35 18Q21 20 19 34Q17 20 3 18Q17 16 19 2" fill="#ffda83" stroke="#fff2ca"/>
+ <path fill="#fff2ca" d="M33 1l1.5 5L39 8l-4.5 1.5L33 14l-1.5-4.5L27 8l4.5-2z"/>
+</symbol>
+<symbol id="ration" viewBox="0 0 16 18">
+ <path d="M8 6C4 4 1 6 1.7 10.3Q3 17 8 17T14.3 10.3C15 6 12 4 8 6Z"/>
+ <path d="M8 5Q8 .4 14 .8Q13 4.5 8 5Z" fill="currentColor" stroke="none"/>
+</symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 010 8M19 4.5a10.5 10.5 0 010 15"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="pack" viewBox="0 0 24 24"><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M5 7h14l2 12-2 2H5l-2-2zM4 11l7 3m2 0 7-3"/><rect x="10" y="12" width="4" height="4" rx="1"/></symbol>
+<symbol id="atlas" viewBox="0 0 24 24"><path d="M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3zm6-3v15m8-12v15"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.2"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 12l7-8 7 8m-14 7 7-8 7 8" stroke-width="2.3"/></symbol>
+<symbol id="aim" viewBox="0 0 24 24"><path d="M9 10l7-6 5 3-1 5-6 3zM3 15l4-3m-2 8 5-4m3 3 1-1"/></symbol>
+<symbol id="enter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M7 11l5-4 5 4m-9 0v5h8v-5"/></symbol>
+<symbol id="stone" viewBox="0 0 24 24"><path d="M3 12l4-7 9-2 5 7-2 8-9 3-6-4zM7 5l5 5 9 0m-9 0-2 11"/></symbol>
+<symbol id="spear" viewBox="0 0 24 24"><path d="M2 22L17 7m-4 0 9-5-5 9zM6 15l3 3M3 18l3 3"/></symbol>
+<symbol id="repeller" viewBox="0 0 24 24"><path d="M2 4l10 2 10-2-2 10-5 1-3 7-3-7-5-1zM6 9l3 2M18 9l-3 2"/></symbol>
+<symbol id="bait" viewBox="0 0 24 24"><path d="M17 6c2 2 3 7-2 12s-10 3-12 0-1-6 3-10 9-4 11-2zm0 0 4-4M7 9l3 4m1-7 3 4"/></symbol>
+<symbol id="pearl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12a5 5 0 0 1 5-5"/></symbol>
+<symbol id="free" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</defs></svg>
+<main id="app">
+<section id="home" aria-label="Main menu">
+  <div class="art"></div><canvas id="fireflies" aria-hidden="true"></canvas>
+  <div class="menu">
+    <h1 aria-label="Rust &amp; Dusk"><svg id="logo" aria-hidden="true" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg"></svg></h1>
+    <div id="boot" role="status">Loading game… <a href="./">Reload</a></div>
+    <nav id="choices">
+      <button data-act="continue" hidden>Continue</button>
+      <button data-act="new" class="current">New game</button>
+      <button data-act="map">World map</button>
+      <button data-act="controls">Controls</button>
+      <button data-act="settings">Settings</button>
+    </nav>
+    <div class="runOptions" id="runOptions" role="group" aria-label="Exploration settings">
+      <label><span>Peaceful mode</span><input type="checkbox" name="peaceful" autocomplete="off"></label>
+      <label><span>God mode</span><input type="checkbox" name="god" autocomplete="off" title="Teleport to any room on the map. Progress is not saved in God mode."></label>
+      <label><span>Day length</span>
+        <span class="duration">
+          <select name="cycleSeconds" autocomplete="off">
+            <option value="120">2 min</option>
+            <option value="180">3 min</option>
+            <option value="300">5 min</option>
+            <option value="480">8 min</option>
+            <option value="600" selected>10 min</option>
+            <option value="900">15 min</option>
+            <option value="-1">Unlimited</option>
+          </select>
+        </span>
+      </label>
+    </div>
+  </div>
+  <div class="keyhelp"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Select</div>
+</section>
+<div id="tools">
+ <button class="round" aria-label="Mute sound" id="audio"><svg><use href="#speaker"/></svg></button>
+ <button class="round" aria-label="Full screen" id="full"><svg><use href="#expand"/></svg></button>
+</div>
+<section id="game" aria-label="Game" hidden>
+  <div id="view"><canvas id="screen" width="960" height="540" aria-label="Game screen"></canvas>
+    <svg id="bearing" aria-hidden="true" viewBox="-24 -24 48 48" hidden>
+      <g class="pin" fill="#251e20" stroke="#ffc566" stroke-linejoin="round">
+        <path d="M-10-6 0-14 10-6 8 5 0 12-8 5Z" stroke="#120f18" stroke-width="5"/>
+        <path d="M-10-6 0-14 10-6 8 5 0 12-8 5Z" stroke-width="1.6"/>
+        <path class="wick" d="M0-9C0-5-5-2-5 2A5 5 0 0 0 5 2Q5-2 0-9Z" fill="#ffe68a" stroke-width="1.2"/>
+        <path d="M-14-5v-6m-3 3h6M14 2v-6m-3 3h6" fill="none" stroke="#fff6cc" stroke-width="1.8"/>
+      </g>
+      <g id="needle" stroke-linejoin="round">
+        <path d="M-6 15 0 22 6 15Z" fill="#fff2ae" stroke="#1b1420" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+  <div id="hud">
+    <div id="meter">
+      <div class="dayIcons">
+        <svg aria-hidden="true" id="weather" viewBox="0 0 42 36" fill="none" stroke-width="2" stroke-linecap="round"><use id="skyPhase" href="#dawn"/></svg>
+        <div class="coinBar"><svg aria-hidden="true" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" stroke="#ffde8c" fill="#bb7025"/><circle cx="9" cy="9" r="6" stroke="#ffcb6f" fill="#eaa13d"/><path d="M9 3.5 12.7 9 9 14.5 5.3 9Z" fill="#fff4ba"/></svg><span id="wallet">0</span></div>
+      </div>
+      <div>
+        <div class="status"><span id="dayLabel"></span><time id="clock"></time></div>
+        <div id="daylight" aria-hidden="true"><i id="remaining"></i></div>
+        <div id="food" role="img" aria-label="Life"></div>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="round" id="signalBtn" type="button" aria-label="Fern’s lantern" title="Show or hide Fern’s signal (L)" aria-pressed="true"><svg><use href="#fernLamp"/></svg><kbd>L</kbd></button>
+      <button class="round" id="packBtn" aria-label="Field pack" title="Field pack (B)"><svg><use href="#pack"/></svg></button><button class="round" id="mapBtn" aria-label="World map"><svg><use href="#atlas"/></svg></button><button class="round" aria-label="Pause" id="pauseBtn"><svg><use href="#pause"/></svg></button></div>
+  </div>
+  <div id="location"></div>
+  <button id="handStatus" aria-label="Swap hands"><svg><use id="leading" href="#free"/></svg><span></span><svg><use id="trailing" href="#free"/></svg></button>
+  <div id="pickup"></div><div id="hint" aria-live="polite"></div><div id="context"></div>
+  <div id="touch">
+    <div id="move"><div id="base"><i></i><b></b><span></span><em></em><div id="nub"></div></div></div>
+    <div id="actions"><button data-touch="swap" aria-label="Swap hands. Hold to drop." id="swapBtn"><svg><use id="ready" href="#free"/></svg><svg><use id="spare" href="#free"/></svg></button><button data-touch="use" aria-label="Interact"><svg><use href="#enter"/></svg></button><button data-touch="throw" aria-label="Throw or attack"><svg><use href="#aim"/></svg></button><button data-touch="jump" aria-label="Jump"><svg><use href="#jump"/></svg></button></div>
+  </div>
+</section>
+<section id="modal" hidden><button class="round" id="closeDialog" aria-label="Close" hidden><svg><use href="#close"/></svg></button><div id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></section>
+<section id="map" hidden aria-label="World map"></section>
+</main>
+<script src="title.js?v=8f8e59651d88"></script>
+</body></html>
